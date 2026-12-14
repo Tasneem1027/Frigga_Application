@@ -1,0 +1,2 @@
+import { useAuth } from '../context/AuthContext';
+export default function ProfilePage(){const {user}=useAuth();return <div className="content narrow"><div className="page-header"><h1>Profile</h1></div><div className="panel profile"><div className="avatar">{user?.name?.charAt(0).toUpperCase()}</div><dl><dt>Name</dt><dd>{user?.name}</dd><dt>Email</dt><dd>{user?.email}</dd><dt>Role</dt><dd>{user?.role}</dd><dt>Account created</dt><dd>{user?.createdAt?new Date(user.createdAt).toLocaleDateString():'-'}</dd></dl></div></div>}

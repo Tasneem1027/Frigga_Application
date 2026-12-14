@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: civictrack-postgres
+    environment:
+      POSTGRES_DB: civictrack
+      POSTGRES_USER: civictrack
+      POSTGRES_PASSWORD: civictrack
+    ports:
+      - "5432:5432"
+    volumes:
+      - civictrack_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  civictrack_postgres_data:
